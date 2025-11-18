@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  wordpress:
+    build: ./wp
+    ports:
+      - '8000:80'
+    volumes:
+      - ./wp:/var/www/html
+    networks:
+      - wordpress-network
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: myuser
+      WORDPRESS_DB_PASSWORD: mypass
+
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: myuser
+      MYSQL_PASSWORD: mypass
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - wordpress-network
+
+networks:
+  wordpress-network:
+    driver: bridge
+
+volumes:
+  db_data:

@@ -1,0 +1,11 @@
+.bm-menu-wrap {
+  width: 400px !important;
+}
+
+.bm-menu-wrap[aria-hidden='true'] {
+  transform: translate3d(400px, 0, 0) !important;
+}
+
+#react-burger-menu-btn {
+  pointer-events: none;
+}

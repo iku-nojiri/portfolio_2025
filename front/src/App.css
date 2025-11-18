@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Roboto+Flex:opsz,wght@8..144,100..1000&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-jp: 'Noto Sans JP', theme(fontFamily.sans);
+  --font-en: 'Roboto', theme(fontFamily.sans);
+  --font-heading-en: 'Roboto Flex', theme(fontFamily.sans);
+  --bg-light-primary: #fff;
+  --bg-dark-primary: oklch(13% 0.028 261.692);
+  --bg-light-secondary: #f9fafb;
+  --bg-dark-secondary: oklch(15.1% 0.034 264.665);
+  --bg-light-hover-gray: rgba(35, 39, 47, 0.075);
+  --color-light-primary: #111827;
+  --color-dark-primary: #dcdcdc;
+  --color-light-secondary: #757575;
+  --color-dark-secondary: #aaa;
+  --color-main: theme(colors.indigo.600);
+  --color-main-secondary: theme(colors.indigo.500);
+  --breakpoint-xs: 30rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-light-primary);
+  overflow-x: hidden;
+}
+
+body.is-loading {
+  overflow: hidden;
+}
+
+html.dark body {
+  background: var(--bg-dark-primary);
+}
+
+.bm-burger-bars {
+  display: none;
+}
+
+#bm-menu-wrap {
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+@media screen and (max-width: 639px) {
+  #bm-menu-wrap {
+    width: 80% !important;
+  }
+  #bm-menu-wrap[aria-hidden='true'] {
+    transform: translate3d(80%, 0, 0) !important;
+  }
+}
+
+[data-aos='fade-up'] {
+  transform: translate3d(0, 25px, 0) !important;
+}
+
+[data-aos^='fade'][data-aos^='fade'].aos-animate {
+  transform: translateZ(0) !important;
+}
